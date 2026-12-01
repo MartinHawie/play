@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>PLAY — La plataforma hecha para la gente</title>
+<meta name="description" content="PLAY: la plataforma de series y programas hecha para la gente. Estrena Mamá Cool, serie hecha con IA.">
+<meta property="og:title" content="PLAY — La plataforma hecha para la gente">
+<meta property="og:description" content="Series y programas para ver en minutos y comentar toda la semana.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+a{color:#F2E9DC}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible{outline:3px solid #F2E9DC;box-shadow:0 0 0 6px #D6001C}
+.word{transition:color .25s}
+.word:hover{color:#D6001C}
+.burger{width:48px;height:48px;background:transparent;border:2px solid #FFFFFF;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;transition:border-color .2s,background .2s}
+.burger:hover{border-color:#D6001C;background:#D6001C}
+.bar{display:block;width:24px;height:3px;background:#FFFFFF;transition:transform .3s,opacity .2s}
+.burger:hover .bar{background:#FFFFFF}
+.mlink{display:flex;align-items:baseline;gap:20px;font-family:'Anton',sans-serif;font-size:clamp(44px,8vw,92px);line-height:1.04;text-transform:uppercase;color:#FFFFFF;text-decoration:none;transition:color .2s,transform .25s}
+.mlink:hover{color:#D6001C;transform:translateX(14px)}
+.mnum{font-family:'DM Sans',sans-serif;font-size:15px;letter-spacing:0.14em;color:rgba(255,255,255,0.6)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}
+@keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-80px,-60px) scale(1.07)}66%{transform:translate(50px,-100px) scale(0.95)}}
+@keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(90px,50px) scale(0.94)}66%{transform:translate(-60px,80px) scale(1.06)}}
+.float{animation:floatA 11s ease-in-out infinite}
+.float2{animation:floatB 14s ease-in-out infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick{display:flex;width:max-content;animation:tick 30s linear infinite}
+.col{transition:background .3s,color .3s}
+.col:hover{background:#D6001C;color:#FFFFFF}
+.col:hover p{color:#FFFFFF !important}
+.col:hover .num{color:#0B0B0B !important}
+.card{transition:transform .3s}
+.card:hover{transform:translateY(-8px)}
+.btn{display:inline-block;padding:14px 28px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:14px;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn-light{background:#F2E9DC;color:#0B0B0B;border:2px solid #F2E9DC}
+.btn-light:hover{background:#D6001C;border-color:#D6001C;color:#FFFFFF}
+.btn-dark{background:#0B0B0B;color:#FFFFFF;border:2px solid rgba(242,233,220,0.5)}
+.btn-dark:hover{background:#FFFFFF;color:#0B0B0B}
+.btn-red{background:#D6001C;color:#FFFFFF;border:2px solid #D6001C}
+.btn-red:hover{background:#F2E9DC;border-color:#F2E9DC;color:#0B0B0B}
+.btn-ghost{background:transparent;color:#FFFFFF;border:2px solid #FFFFFF}
+.btn-ghost:hover{background:#F2E9DC;border-color:#F2E9DC;color:#0B0B0B}
+.ep{width:52px;height:52px;font-family:'Anton',sans-serif;font-size:22px;border:2px solid #0B0B0B;cursor:pointer;transition:background .2s,color .2s}
+.ep:hover{background:#D6001C !important;color:#FFFFFF !important}
+.flink{display:block;color:#F2E9DC;text-decoration:none;padding:4px 0;transition:color .2s,transform .2s}
+.flink:hover{color:#FFFFFF;transform:translateX(6px)}
+.soc{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:2px solid currentColor;color:#F2E9DC;text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.soc:hover{background:#D6001C;border-color:#D6001C;color:#FFFFFF;transform:translateY(-4px)}
+.soc-dark{color:#0B0B0B}
+.soc-dark:hover{background:#0B0B0B;border-color:#0B0B0B;color:#FFFFFF}
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:rgba(11,11,11,0.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid #D6001C;color:#F2E9DC;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.fab:hover{background:#D6001C;color:#FFFFFF;transform:scale(1.08)}
+.wa{display:inline-flex;align-items:center;gap:12px}
+.tile{display:block;width:100%;max-width:440px;background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .3s}
+.tile:hover{transform:translateY(-8px)}
+.tile:hover .poster{box-shadow:0 0 0 5px #D6001C}
+.tilt{perspective:900px}
+.tilt-in{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.tilt-img{display:block;width:100%;height:100%;object-fit:contain}
+.tilt-glare{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,0.22),rgba(255,255,255,0) 55%)}
+.tile:hover .tilt-glare{opacity:1}
+@media (prefers-reduced-motion:reduce){.tilt-in,.tilt-img{transform:none!important}}
+.scrim{position:absolute;left:0;top:0;right:0;bottom:0;width:100%;height:100%;background:transparent;border:0;padding:0;cursor:default}
+.inp{display:block;width:100%;box-sizing:border-box;background:transparent;border:2px solid rgba(255,255,255,0.35);color:#FFFFFF;font:inherit;font-size:16px;padding:14px 16px;margin-top:8px;transition:border-color .2s,background .2s}
+.inp::placeholder{color:rgba(255,255,255,0.4)}
+.inp:focus{outline:none;border-color:#F2E9DC;background:rgba(242,233,220,0.06)}
+.lbl{display:block;margin-top:18px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#D9D0C2}
+.tab{flex:1 1 0;padding:14px 8px;background:transparent;border:0;border-bottom:3px solid rgba(255,255,255,0.25);color:#D9D0C2;font:inherit;font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s}
+.tab:hover{color:#FFFFFF}
+.plan{display:block;width:100%;text-align:left;background:transparent;border:2px solid rgba(255,255,255,0.35);color:#FFFFFF;font:inherit;padding:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.plan:hover{border-color:#F2E9DC}
+.pay{display:block;width:100%;background:transparent;border:2px solid rgba(255,255,255,0.35);color:#FFFFFF;font:inherit;font-weight:700;padding:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.pay:hover{border-color:#F2E9DC;color:#FFFFFF}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:1}18%{stroke-dashoffset:0;opacity:1}82%{stroke-dashoffset:0;opacity:1}94%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes show{0%{opacity:0}18%{opacity:0}30%{opacity:1}82%{opacity:1}94%{opacity:0}100%{opacity:0}}
+.draw{fill:none;stroke:#F2E9DC;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 9s ease-in-out infinite backwards}
+.show{fill:#F2E9DC;animation:show 9s ease-in-out infinite backwards}
+.fmt{display:inline-flex;align-items:center;gap:10px;background:transparent;border:2px solid rgba(255,255,255,0.35);color:#FFFFFF;font:inherit;font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.fmt:hover{border-color:#F2E9DC}
+.ball{position:fixed;left:0;top:0;width:72vmin;height:72vmin;margin:-36vmin 0 0 -36vmin;border-radius:50%;background:#D6001C;opacity:0.72;pointer-events:none;z-index:0;transform:translate(70vw,35vh);will-change:transform;animation:ballfloat 12s ease-in-out infinite}
+@keyframes ballfloat{0%,100%{transform:translate(70vw,35vh) scale(1)}50%{transform:translate(65vw,43vh) scale(1.07)}}
+@keyframes ballpath{0%{transform:translate(72vw,36vh) scale(1.1)}14%{transform:translate(80vw,56vh) scale(0.8)}28%{transform:translate(18vw,50vh) scale(1)}42%{transform:translate(82vw,40vh) scale(0.7)}56%{transform:translate(28vw,55vh) scale(1.1)}70%{transform:translate(76vw,46vh) scale(0.9)}84%{transform:translate(24vw,50vh) scale(0.8)}100%{transform:translate(55vw,60vh) scale(1.4)}}
+@supports (animation-timeline: scroll()){.ball{animation:ballpath linear both;animation-timeline:scroll(root)}}
+@media (max-width:700px){.card2{margin:24px 0 0 0 !important}}
+@media (prefers-reduced-motion:reduce){.rise,.tick{animation:none}}
+</style>
+</helmet>
+<div id="top" style="width:100%;background:#0B0B0B;color:#F2E9DC;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip">
+  <div class="ball" style="background:{{red}}" aria-hidden="true"></div>
+
+  <!-- CABECERA FIJA -->
+  <header style="position:sticky;top:0;z-index:60;background:#0B0B0B;color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,0.25);padding:14px clamp(20px,5vw,64px);box-sizing:border-box">
+    <div style="max-width:1312px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <a href="#top" class="word" style="display:flex;align-items:center;gap:8px;font-family:'Anton',sans-serif;font-size:30px;letter-spacing:0.04em;text-transform:uppercase;line-height:1;color:#FFFFFF;text-decoration:none">
+        <span>{{brand}}</span><span style="display:block;width:10px;height:10px;border-radius:50%;background:{{red}}"></span>
+      </a>
+      <button class="burger" onClick="{{ toggle }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuOpen }}">
+        <span class="bar" style="transform:{{ b1 }}"></span>
+        <span class="bar" style="opacity:{{ b2 }}"></span>
+        <span class="bar" style="transform:{{ b3 }}"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENÚ A PANTALLA COMPLETA -->
+  <div style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:rgba(11,11,11,0.95);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#FFFFFF;box-sizing:border-box;padding:120px clamp(20px,5vw,64px) 48px clamp(20px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;transition:opacity .3s,transform .3s,visibility .3s;{{ overlayStyle }}">
+    <nav style="max-width:1312px;width:100%;margin:0 auto;display:flex;flex-direction:column">
+      <a class="mlink" href="#series" onClick="{{ close }}">Series</a>
+      <a class="mlink" href="#programas" onClick="{{ close }}">Programas</a>
+      <a class="mlink" href="#contenidos" onClick="{{ close }}">Mamá Cool</a>
+      <a class="mlink" href="#precios" onClick="{{ close }}">Precios</a>
+      <a class="mlink" href="#preguntas" onClick="{{ close }}">Preguntas</a>
+      <a class="mlink" href="#contacto" onClick="{{ close }}">Contacto</a>
+    </nav>
+    <div style="max-width:1312px;width:100%;margin:32px auto 0 auto;display:flex;flex-wrap:wrap;gap:12px">
+      <button class="btn btn-ghost" onClick="{{ goLogin }}" style="cursor:pointer;font-family:inherit">Iniciar sesión</button>
+      <button class="btn btn-red" onClick="{{ goPlan }}" style="cursor:pointer;font-family:inherit">Suscríbete</button>
+    </div>
+    <sc-if value="{{ hasSocial }}" hint-placeholder-val="{{ true }}">
+      <div style="max-width:1312px;width:100%;margin:40px auto 0 auto;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,0.3);padding-top:20px">
+        <sc-if value="{{ hasIg }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ igUrl }}" target="_blank" rel="noopener" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></sc-if>
+        <sc-if value="{{ hasTt }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ ttUrl }}" target="_blank" rel="noopener" aria-label="TikTok"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></sc-if>
+        <sc-if value="{{ hasYt }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ ytUrl }}" target="_blank" rel="noopener" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a></sc-if>
+<sc-if value="{{ hasFb }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ fbUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.7.2-1.1 1.2-1.1H17V2.2C16.6 2.1 15.6 2 14.5 2 12 2 10.5 3.5 10.5 6v2H8v3.5h2.5V22H14V11.5h2.7L17.2 8z"/></svg></a></sc-if>
+        <sc-if value="{{ hasWa }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ waHref }}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8.2 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 8.2c.2 3.2 2.8 5.9 6 6.2l1.1-1.4-2-1.1-.9.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.9-1.1-2z" fill="currentColor"/></svg></a></sc-if>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- FICHA DE CONTENIDO -->
+  <div style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;transition:opacity .25s,visibility .25s;{{ detailStyle }}">
+    <div style="position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(11,11,11,0.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)"></div>
+    <button class="scrim" onClick="{{ closeDetail }}" aria-label="Cerrar ficha" tabindex="-1"></button>
+    <div role="dialog" aria-label="Ficha de Mamá Cool" style="position:relative;width:100%;max-width:1040px;max-height:92vh;overflow-y:auto;background:rgba(11,11,11,0.94);color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);box-sizing:border-box;padding:clamp(20px,4vw,48px)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.3)">
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button class="fmt" onClick="{{ setH }}" aria-pressed="{{ isH }}" style="{{ fmtHStyle }}"><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx="2"/></svg>Horizontal</button>
+            <button class="fmt" onClick="{{ setV }}" aria-pressed="{{ isV }}" style="{{ fmtVStyle }}"><svg width="16" height="26" viewBox="0 0 16 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="14" height="24" rx="2"/></svg>Vertical</button>
+        </div>
+        <button onClick="{{ closeDetail }}" aria-label="Cerrar ficha" class="burger" style="flex:none;width:44px;height:44px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+        <div style="flex:1 1 320px;max-width:440px;width:100%">
+          <div class="poster" style="position:relative;overflow:hidden;background:#0B0B0B;color:#FFFFFF;margin:0 auto;transition:box-shadow .25s;{{ posterStyle }}">
+              <div style="position:absolute;width:68%;height:68%;border-radius:50%;background:{{red}};opacity:0.92;right:-14%;top:-12%"></div>
+              <div style="position:absolute;width:34%;height:34%;background:#F2E9DC;mix-blend-mode:screen;opacity:0.9;left:10%;top:36%"></div>
+              <div style="position:absolute;left:6%;top:5%;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#FFFFFF">Serie · IA</div>
+              <div style="position:absolute;left:6%;right:6%;bottom:6%">
+                <div style="font-family:'Anton',sans-serif;font-size:{{ posterTitle }};line-height:0.95;text-transform:uppercase;letter-spacing:0.01em">Mamá Cool</div>
+                <div style="margin-top:6px;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;color:#F2E9DC">6 capítulos × 3 min</div>
+              </div>
+            </div>
+        </div>
+        <div style="flex:1 1 360px;padding-top:8px">
+          <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:#E5FF00">Serie hecha con IA</div>
+          <h2 style="margin:8px 0 0 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(48px,6vw,84px);line-height:0.95;text-transform:uppercase">Mamá Cool</h2>
+          <div style="margin-top:24px">
+            <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:2px solid #FFFFFF"><span style="color:#D9D0C2">Género</span><b>Familiar</b></div>
+            <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,0.35)"><span style="color:#D9D0C2">Formato</span><b>6 capítulos × 3 min</b></div>
+            <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,0.35)"><span style="color:#D9D0C2">Estreno</span><b>Próximamente</b></div>
+            <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.35)"><span style="color:#D9D0C2">Se ve en</span><b>Horizontal y vertical</b></div>
+          </div>
+          <p style="margin:20px 0 0 0;color:#D9D0C2">{{ sinopsisText }}</p>
+          <sc-if value="{{ hasPrice }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:24px;font-family:'Anton',sans-serif;font-size:44px;letter-spacing:0.02em">S/ {{ precio }}</div>
+          </sc-if>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+            <button class="btn btn-red" onClick="{{ buy }}" style="cursor:pointer;font-family:inherit">Comprar</button>
+            <a class="btn btn-ghost" href="#contacto" onClick="{{ closeDetail }}">Hablemos</a>
+          </div>
+          <sc-if value="{{ hasBuyMsg }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:16px;padding:14px 16px;border:1px solid #F2E9DC;color:#F2E9DC;font-weight:700">La compra se habilitará con el estreno.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUENTA Y SUSCRIPCIÓN (maqueta, sin conectar) -->
+  <div style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;transition:opacity .25s,visibility .25s;{{ accStyle }}">
+    <div style="position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(11,11,11,0.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)"></div>
+    <button class="scrim" onClick="{{ closeAcc }}" aria-label="Cerrar" tabindex="-1"></button>
+    <div role="dialog" aria-label="Cuenta y suscripción" style="position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:rgba(11,11,11,0.96);color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);box-sizing:border-box;padding:clamp(20px,4vw,40px)">
+      <button onClick="{{ closeAcc }}" aria-label="Cerrar" class="burger" style="position:absolute;right:16px;top:16px;z-index:2;width:40px;height:40px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div style="font-family:'Anton',sans-serif;font-size:34px;letter-spacing:0.04em;text-transform:uppercase;line-height:1;display:flex;align-items:center;gap:8px"><span>{{brand}}</span><span style="display:block;width:8px;height:8px;border-radius:50%;background:{{red}}"></span></div>
+      <div style="display:flex;margin-top:24px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button class="tab" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <label class="lbl" for="l-mail">Correo</label>
+          <input id="l-mail" class="inp" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="off">
+          <label class="lbl" for="l-pass">Contraseña</label>
+          <input id="l-pass" class="inp" type="password" placeholder="••••••••" autocomplete="off">
+          <button class="btn btn-red" onClick="{{ soon }}" style="cursor:pointer;font-family:inherit;width:100%;margin-top:24px">Entrar</button>
+          <div style="margin-top:16px;font-size:14px;color:#D9D0C2">¿Olvidaste tu contraseña?</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <label class="lbl" for="s-name">Nombre</label>
+          <input id="s-name" class="inp" type="text" placeholder="Tu nombre" autocomplete="off">
+          <label class="lbl" for="s-mail">Correo</label>
+          <input id="s-mail" class="inp" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="off">
+          <label class="lbl" for="s-pass">Contraseña</label>
+          <input id="s-pass" class="inp" type="password" placeholder="Mínimo 8 caracteres" autocomplete="off">
+          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:14px;color:#D9D0C2"><input type="checkbox" style="margin-top:3px;accent-color:#D6001C"><span>Acepto los términos y la política de privacidad.</span></label>
+          <button class="btn btn-red" onClick="{{ soon }}" style="cursor:pointer;font-family:inherit;width:100%;margin-top:24px">Crear cuenta</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div class="lbl">Elige cuánto tiempo</div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+            <sc-for list="{{ plans }}" as="pl" hint-placeholder-count="3">
+              <button class="plan" onClick="{{ pl.pick }}" aria-pressed="{{ pl.on }}" style="flex:1 1 140px;width:auto;{{ pl.style }}">
+                <div style="font-weight:700">{{ pl.name }}</div>
+                <div style="font-family:'Anton',sans-serif;font-size:30px;margin-top:4px">{{ pl.price }}</div>
+                <div style="font-size:13px;color:#D9D0C2">{{ pl.per }}</div>
+                <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#E5FF00;margin-top:6px">{{ pl.save }}</div>
+              </button>
+            </sc-for>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:#D9D0C2">Sin permanencia. Cancelas cuando quieras.</div>
+
+          <div class="lbl" style="margin-top:28px">Método de pago</div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+            <button class="pay" onClick="{{ soon }}" style="flex:1 1 120px;width:auto">Yape</button>
+            <button class="pay" onClick="{{ soon }}" style="flex:1 1 120px;width:auto">Plin</button>
+          </div>
+          <div style="margin-top:16px;font-size:13px;color:#D9D0C2;text-align:center">o paga con tarjeta</div>
+
+          <label class="lbl" for="c-name">Nombre en la tarjeta</label>
+          <input id="c-name" class="inp" type="text" placeholder="Como aparece en la tarjeta" autocomplete="off">
+          <label class="lbl" for="c-num">Número de tarjeta</label>
+          <input id="c-num" class="inp" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="off">
+          <div style="display:flex;gap:12px">
+            <div style="flex:1"><label class="lbl" for="c-exp">Vence</label><input id="c-exp" class="inp" type="text" placeholder="MM/AA" autocomplete="off"></div>
+            <div style="flex:1"><label class="lbl" for="c-cvc">CVC</label><input id="c-cvc" class="inp" type="text" inputmode="numeric" placeholder="123" autocomplete="off"></div>
+          </div>
+
+          <div style="margin-top:24px;padding:14px 0;border-top:1px solid rgba(255,255,255,0.3);border-bottom:1px solid rgba(255,255,255,0.3);display:flex;justify-content:space-between;gap:16px"><span style="color:#D9D0C2">Total</span><b>{{ planTotal }}</b></div>
+          <button class="btn btn-red" onClick="{{ soon }}" style="cursor:pointer;font-family:inherit;width:100%;margin-top:20px">Pagar y suscribirme</button>
+          <div style="margin-top:14px;font-size:13px;color:#D9D0C2;text-align:center">Pago seguro. Cancela cuando quieras.</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ hasSoon }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px;padding:14px 16px;border:1px solid #F2E9DC;color:#F2E9DC;font-weight:700">Maqueta: aún no está conectado. No escribas datos reales.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section style="position:relative;overflow:hidden;background:transparent;color:#FFFFFF;min-height:780px;padding:56px clamp(20px,5vw,64px) 80px clamp(20px,5vw,64px);box-sizing:border-box">
+
+    <div style="position:relative;max-width:1312px;margin:0 auto">
+      <h1 class="word rise d1" style="margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(110px,22vw,320px);line-height:0.88;letter-spacing:-0.01em;text-transform:uppercase;color:#FFFFFF">{{brand}}</h1>
+
+      <p class="rise d2" style="margin:36px 0 0 0;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-0.01em;font-size:clamp(28px,3.8vw,52px);line-height:1.05;max-width:760px">La plataforma hecha para la gente.</p>
+
+      <div class="rise d3" style="margin-top:40px;max-width:460px;font-size:17px;font-weight:400;line-height:1.6;color:#D9D0C2">Series y programas para ver en minutos y comentar toda la semana. Estrena Mamá Cool, nuestra primera serie.</div>
+
+      <div class="rise d3" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:32px">
+        <a class="btn btn-light" href="#contenidos">Ver Mamá Cool</a>
+        <button class="btn btn-ghost" onClick="{{ goSignup }}" style="cursor:pointer;font-family:inherit">Crear cuenta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIVERSO -->
+  <section id="series" style="position:relative;overflow:hidden;background:transparent;color:#F2E9DC;border-top:1px solid rgba(242,233,220,0.14);padding:104px clamp(20px,5vw,64px);box-sizing:border-box">
+    <div style="position:relative;max-width:1312px;margin:0 auto">
+      <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:#E5FF00">El universo PLAY</div>
+      <h2 style="margin:12px 0 64px 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:0.98;text-transform:uppercase;max-width:980px">Una plataforma. Todo un universo.</h2>
+      <div style="display:flex;flex-wrap:wrap;border-top:2px solid #F2E9DC">
+        <div class="col" style="flex:1 1 300px;padding:32px;box-sizing:border-box;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+          <div class="num" style="font-family:'Anton',sans-serif;font-size:72px;line-height:1;color:{{red}}">01</div>
+          <div>
+            <h3 style="margin:0 0 10px 0;font-family:'Anton',sans-serif;font-weight:400;font-size:36px;letter-spacing:0.02em;text-transform:uppercase">Series</h3>
+            <p style="margin:0;color:#D9D0C2">Originales con ritmo de plataforma, hechos con IA y pensados para verse de una.</p>
+          </div>
+        </div>
+        <div id="programas" class="col" style="flex:1 1 300px;padding:32px;box-sizing:border-box;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-left:1px solid rgba(242,233,220,0.4)">
+          <div class="num" style="font-family:'Anton',sans-serif;font-size:72px;line-height:1;color:{{red}}">02</div>
+          <div>
+            <h3 style="margin:0 0 10px 0;font-family:'Anton',sans-serif;font-weight:400;font-size:36px;letter-spacing:0.02em;text-transform:uppercase">Programas</h3>
+            <p style="margin:0;color:#D9D0C2">Formatos recurrentes para redes y pantalla grande: humor, calle y cultura pop peruana.</p>
+          </div>
+        </div>
+        <div class="col" style="flex:1 1 300px;padding:32px;box-sizing:border-box;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-left:1px solid rgba(242,233,220,0.4)">
+          <div class="num" style="font-family:'Anton',sans-serif;font-size:72px;line-height:1;color:{{red}}">03</div>
+          <div>
+            <h3 style="margin:0 0 10px 0;font-family:'Anton',sans-serif;font-weight:400;font-size:36px;letter-spacing:0.02em;text-transform:uppercase">Tú</h3>
+            <p style="margin:0;color:#D9D0C2">PLAY se arma con la gente: comentas, compartes y nos dices qué quieres ver.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDOS -->
+  <section id="contenidos" style="position:relative;overflow:hidden;background:transparent;color:#F2E9DC;border-top:1px solid rgba(242,233,220,0.14);padding:104px clamp(20px,5vw,64px);box-sizing:border-box">
+    <div style="position:relative;max-width:1312px;margin:0 auto">
+      <div style="font-size:14px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700">Contenidos</div>
+      <h2 style="margin:12px 0 56px 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:0.98;text-transform:uppercase">En cartelera.</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:32px">
+        <button class="tile" onClick="{{ openDetail }}" aria-label="Ver la ficha de Mamá Cool">
+          <div class="tilt" onMouseMove="{{ tiltMove }}" onMouseLeave="{{ tiltLeave }}">
+            <div class="tilt-in">
+              <div class="poster" style="position:relative;overflow:hidden;aspect-ratio:2/3;background:#0B0B0B;width:100%;transition:box-shadow .25s">
+                <img class="tilt-img" src="poster-mama-cool.jpg" alt="Póster de Mamá Cool, serie de época ambientada en Perú, 1985" draggable="false">
+                <div class="tilt-glare"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-weight:700">
+            <span style="display:block"><span style="display:block;font-family:'Anton',sans-serif;font-size:24px;letter-spacing:0.02em;text-transform:uppercase">Mamá Cool</span><span style="display:block;margin-top:2px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;color:#D9D0C2">Serie · Género familiar</span></span>
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:0.14em;text-transform:uppercase"><span style="width:9px;height:9px;border-radius:50%;background:{{red}}" aria-hidden="true"></span>Próximamente</span>
+          </div>
+        </button>
+        <div class="tile" style="cursor:default">
+          <div class="tilt" onMouseMove="{{ tiltMove }}" onMouseLeave="{{ tiltLeave }}">
+            <div class="tilt-in">
+              <div class="poster" style="position:relative;overflow:hidden;aspect-ratio:2/3;background:#0B0B0B;width:100%;transition:box-shadow .25s">
+                <img class="tilt-img" src="poster-benson.jpg" alt="Póster de Benson, serie de crimen" draggable="false">
+                <div class="tilt-glare"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-weight:700">
+            <span style="display:block"><span style="display:block;font-family:'Anton',sans-serif;font-size:24px;letter-spacing:0.02em;text-transform:uppercase">Benson</span><span style="display:block;margin-top:2px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;color:#D9D0C2">Serie · Género crimen</span></span>
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:0.14em;text-transform:uppercase"><span style="width:9px;height:9px;border-radius:50%;background:{{red}}" aria-hidden="true"></span>Próximamente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISPOSITIVOS -->
+  <section id="dispositivos" style="position:relative;overflow:hidden;background:transparent;color:#FFFFFF;border-top:1px solid rgba(242,233,220,0.14);padding:104px clamp(20px,5vw,64px);box-sizing:border-box">
+    <div style="position:relative;max-width:1312px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+      <div style="flex:1 1 420px">
+        <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700">Dos formatos</div>
+        <h2 style="margin:12px 0 0 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:0.98;text-transform:uppercase">Horizontal o vertical. Tú eliges.</h2>
+        <p style="margin:24px 0 40px 0;max-width:480px;font-size:17px;font-weight:400">Series y programas en pantalla ancha para la tele y en vertical para el celular. Una sola cuenta, sin instalar nada.</p>
+        <div style="padding:20px 0;border-top:1px solid rgba(255,255,255,0.5)"><div style="font-family:'Anton',sans-serif;font-size:32px;letter-spacing:0.02em;text-transform:uppercase;line-height:1">Horizontal</div><p style="margin:8px 0 0 0;font-size:16px;font-weight:400">Series con ritmo de cine para la tele, la computadora y la tablet.</p></div>
+        <div style="padding:20px 0;border-top:1px solid rgba(255,255,255,0.5)"><div style="font-family:'Anton',sans-serif;font-size:32px;letter-spacing:0.02em;text-transform:uppercase;line-height:1">Vertical</div><p style="margin:8px 0 0 0;font-size:16px;font-weight:400">Capítulos hechos para el celular, para ver con una mano en cualquier lugar.</p></div>
+      </div>
+      <div style="flex:1 1 460px;max-width:760px;margin:0 auto">
+        <svg viewBox="0 0 880 490" role="img" aria-label="Formato horizontal para tele, computadora y tablet; formato vertical para el celular" style="display:block;width:100%;height:auto;overflow:visible">
+          <path class="draw" pathLength="1" style="animation-delay:0s" d="M10 10H550a10 10 0 0 1 10 10V315a10 10 0 0 1 -10 10H10a10 10 0 0 1 -10 -10V20a10 10 0 0 1 10 -10Z"/>
+          <path class="draw" pathLength="1" style="animation-delay:2.2s" d="M700 10H857a10 10 0 0 1 10 10V315a10 10 0 0 1 -10 10H700a10 10 0 0 1 -10 -10V20a10 10 0 0 1 10 -10Z"/>
+          <path class="draw" pathLength="1" style="animation-delay:0.8s" d="M18 355H162a8 8 0 0 1 8 8V437a8 8 0 0 1 -8 8H18a8 8 0 0 1 -8 -8V363a8 8 0 0 1 8 -8ZM90 445V470M45 470H135"/>
+          <path class="draw" pathLength="1" style="animation-delay:1.2s" d="M233 352H367a8 8 0 0 1 8 8V438a8 8 0 0 1 -8 8H233a8 8 0 0 1 -8 -8V360a8 8 0 0 1 8 -8ZM205 446H395"/>
+          <path class="draw" pathLength="1" style="animation-delay:1.6s" d="M440 354H550a10 10 0 0 1 10 10V436a10 10 0 0 1 -10 10H440a10 10 0 0 1 -10 -10V364a10 10 0 0 1 10 -10Z"/>
+          <path class="draw" pathLength="1" style="animation-delay:2.8s" d="M747 350H795a14 14 0 0 1 14 14V466a14 14 0 0 1 -14 14H747a14 14 0 0 1 -14 -14V364a14 14 0 0 1 14 -14ZM759 360H783"/>
+          <text class="show" style="animation-delay:0.4s" x="280" y="192" text-anchor="middle" font-family="Anton, sans-serif" font-size="64" letter-spacing="2">16:9</text>
+          <text class="show" style="animation-delay:2.6s" x="778" y="192" text-anchor="middle" font-family="Anton, sans-serif" font-size="44" letter-spacing="2">9:16</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section id="precios" style="position:relative;overflow:hidden;background:transparent;color:#F2E9DC;border-top:1px solid rgba(242,233,220,0.14);padding:104px clamp(20px,5vw,64px);box-sizing:border-box">
+    <div style="position:relative;max-width:1312px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+      <div style="flex:1 1 380px">
+        <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:#E5FF00">Suscripción</div>
+        <h2 style="margin:12px 0 0 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:0.98;text-transform:uppercase">Todo PLAY por S/ 21 al mes.</h2>
+        <p style="margin:28px 0 0 0;max-width:460px;font-size:17px;font-weight:400;color:#D9D0C2">Sin contratos y sin permanencia. Pagas un mes y, si quieres, lo dejas cuando quieras.</p>
+      </div>
+      <div class="card" style="flex:1 1 380px;max-width:520px;background:rgba(242,233,220,0.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(242,233,220,0.3);padding:40px;box-sizing:border-box">
+        <div style="font-family:'Anton',sans-serif;font-size:clamp(72px,9vw,120px);line-height:1;color:#F2E9DC">S/ 21</div>
+        <div style="margin-top:4px;color:#D9D0C2">al mes · desde S/ 18 al mes si eliges 3 meses</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:28px;font-size:16px">
+          <div style="display:flex;gap:14px;align-items:flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Todas las series y programas</span></div>
+          <div style="display:flex;gap:14px;align-items:flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Cancelas cuando quieras, sin penalidad</span></div>
+          <div style="display:flex;gap:14px;align-items:flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Pagas con Yape, Plin o tarjeta</span></div>
+          <div style="display:flex;gap:14px;align-items:flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Lo ves en celular, tablet y computadora</span></div>
+        </div>
+        <button class="btn btn-red" onClick="{{ goPlan }}" style="cursor:pointer;font-family:inherit;width:100%;margin-top:32px">Suscríbete</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section id="preguntas" style="position:relative;overflow:hidden;background:transparent;color:#F2E9DC;border-top:1px solid rgba(242,233,220,0.14);padding:104px clamp(20px,5vw,64px);box-sizing:border-box">
+    <div style="position:relative;max-width:960px;margin:0 auto">
+      <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:#E5FF00">Preguntas frecuentes</div>
+      <h2 style="margin:12px 0 48px 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:0.98;text-transform:uppercase">Lo que necesitas saber.</h2>
+      <div style="border-top:2px solid #F2E9DC">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="8">
+          <div style="border-bottom:1px solid rgba(242,233,220,0.25)">
+            <button onClick="{{ f.pick }}" aria-expanded="{{ f.open }}" style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:24px;background:none;border:0;padding:22px 0;cursor:pointer;text-align:left;font:inherit;font-weight:700;font-size:18px;color:#F2E9DC">
+              <span>{{ f.q }}</span>
+              <span style="flex:none;font-family:'Anton',sans-serif;font-size:30px;line-height:1;color:{{red}}">{{ f.sign }}</span>
+            </button>
+            <div style="{{ f.aStyle }}"><p style="margin:0 0 24px 0;max-width:720px;font-size:16px;font-weight:400">{{ f.a }}</p></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" style="position:relative;overflow:hidden;background:transparent;color:#FFFFFF;border-top:1px solid rgba(242,233,220,0.14);padding:104px clamp(20px,5vw,64px);box-sizing:border-box">
+    <div style="position:relative;max-width:1312px;margin:0 auto">
+      <div style="font-size:14px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700">Contacto</div>
+      <h2 style="margin:8px 0 0 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(80px,15vw,220px);line-height:0.9;text-transform:uppercase">Hablemos.</h2>
+      <p style="margin:32px 0 0 0;max-width:520px;font-size:17px;font-weight:400">¿Una duda, una idea o una serie que quieras ver en PLAY? Escríbenos.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0;margin-top:56px;border-top:1px solid rgba(255,255,255,0.5)">
+        <sc-if value="{{ hasEmail }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1 1 280px;padding:24px 24px 0 0;box-sizing:border-box"><div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700">Correo</div><a href="{{ mailHref }}" style="display:block;font-family:'Anton',sans-serif;font-size:32px;letter-spacing:0.02em;margin-top:6px;color:#FFFFFF;text-decoration:none;word-break:break-word">{{ email }}</a></div>
+        </sc-if>
+        <sc-if value="{{ hasWaNum }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1 1 280px;padding:24px 24px 0 0;box-sizing:border-box"><div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700">WhatsApp</div><a href="{{ waHref }}" target="_blank" rel="noopener" style="display:block;font-family:'Anton',sans-serif;font-size:32px;letter-spacing:0.02em;margin-top:6px;color:#FFFFFF;text-decoration:none">{{ whatsapp }}</a></div>
+        </sc-if>
+        <div style="flex:1 1 280px;padding:24px 0 0 0;box-sizing:border-box"><div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700">Ciudad</div><div style="font-family:'Anton',sans-serif;font-size:32px;letter-spacing:0.02em;margin-top:6px">Lima, Perú</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:48px">
+        <sc-if value="{{ hasWa }}" hint-placeholder-val="{{ true }}">
+          <a class="btn btn-dark wa" href="{{ waHref }}" target="_blank" rel="noopener" style="padding:0 28px 0 0;gap:18px;align-items:stretch;font-size:15px"><span style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;background:#25D366;color:#0B0B0B"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8.2 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 8.2c.2 3.2 2.8 5.9 6 6.2l1.1-1.4-2-1.1-.9.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.9-1.1-2z" fill="currentColor"/></svg></span><span style="display:flex;flex-direction:column;justify-content:center;line-height:1.2"><span style="font-size:11px;letter-spacing:0.16em;color:#D9D0C2">Respuesta rápida</span>Escríbenos por WhatsApp</span></a>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE -->
+  <footer style="position:relative;overflow:hidden;background:transparent;color:#F2E9DC;border-top:1px solid rgba(242,233,220,0.14);padding:72px clamp(20px,5vw,64px) 32px clamp(20px,5vw,64px);box-sizing:border-box">
+    <div style="position:relative;max-width:1312px;margin:0 auto">
+      <div style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between">
+        <div style="flex:1 1 280px">
+          <div class="word" style="display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;font-size:64px;letter-spacing:0.03em;text-transform:uppercase;line-height:1">
+            <span>{{brand}}</span><span style="display:block;width:16px;height:16px;border-radius:50%;background:{{red}}"></span>
+          </div>
+          <div style="margin-top:12px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-0.01em;font-size:18px;color:#D9D0C2">La plataforma hecha para la gente.</div>
+        </div>
+        <div style="flex:0 1 200px">
+          <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:#E5FF00;margin-bottom:10px">Explorar</div>
+          <a class="flink" href="#series">Series</a>
+          <a class="flink" href="#programas">Programas</a>
+          <a class="flink" href="#contenidos">Mamá Cool</a>
+          <a class="flink" href="#precios">Precios</a>
+          <a class="flink" href="#preguntas">Preguntas frecuentes</a>
+          <a class="flink" href="#contacto">Contacto</a>
+        </div>
+        <sc-if value="{{ hasSocial }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:0 1 220px">
+            <div style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:#E5FF00;margin-bottom:10px">Síguenos</div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <sc-if value="{{ hasIg }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ igUrl }}" target="_blank" rel="noopener" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></sc-if>
+              <sc-if value="{{ hasTt }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ ttUrl }}" target="_blank" rel="noopener" aria-label="TikTok"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></sc-if>
+              <sc-if value="{{ hasYt }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ ytUrl }}" target="_blank" rel="noopener" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a></sc-if>
+<sc-if value="{{ hasFb }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ fbUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.7.2-1.1 1.2-1.1H17V2.2C16.6 2.1 15.6 2 14.5 2 12 2 10.5 3.5 10.5 6v2H8v3.5h2.5V22H14V11.5h2.7L17.2 8z"/></svg></a></sc-if>
+              <sc-if value="{{ hasWa }}" hint-placeholder-val="{{ true }}"><a class="soc" href="{{ waHref }}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8.2 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 8.2c.2 3.2 2.8 5.9 6 6.2l1.1-1.4-2-1.1-.9.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.9-1.1-2z" fill="currentColor"/></svg></a></sc-if>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:56px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">
+        <a class="flink" href="#" style="padding:0;color:#D9D0C2">Política de privacidad</a>
+        <a class="flink" href="#" style="padding:0;color:#D9D0C2">Términos y condiciones</a>
+        <a class="flink" href="#" style="padding:0;color:#D9D0C2">Política de cookies</a>
+        <a class="flink" href="#" style="padding:0;color:#D9D0C2">Libro de reclamaciones</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(242,233,220,0.3);font-size:14px;color:#D9D0C2">
+        <span>© 2026 {{brand}}. Todos los derechos reservados.</span>
+        <a href="#top" style="text-decoration:none">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <sc-if value="{{ hasWa }}" hint-placeholder-val="{{ true }}">
+    <a class="fab" href="{{ waHref }}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8.2 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 8.2c.2 3.2 2.8 5.9 6 6.2l1.1-1.4-2-1.1-.9.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.9-1.1-2z" fill="currentColor"/></svg></a>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"brand":{"editor":"text","default":"PLAY"},"red":{"editor":"color","default":"#D6001C","options":["#D6001C","#E4002B","#B80028","#FF3B30"]},"email":{"editor":"text","default":"","section":"Contacto"},"whatsapp":{"editor":"text","default":"","section":"Contacto"},"instagram":{"editor":"text","default":"","section":"Redes"},"tiktok":{"editor":"text","default":"","section":"Redes"},"youtube":{"editor":"text","default":"","section":"Redes"},"facebook":{"editor":"text","default":"","section":"Redes"},"precio":{"editor":"text","default":"","section":"Mamá Cool"},"sinopsis":{"editor":"text","default":"","section":"Mamá Cool"},"$preview":{"width":1280,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ep: 1, menu: false, detail: false, buyMsg: false, acc: '', soon: false, fmt: 'h', faq: -1, plan: 0 };
+  }
+  renderVals() {
+    const words = ['SERIES', 'PROGRAMAS', 'MAMÁ COOL', 'PARA TODOS'];
+    const ticker = [];
+    for (let i = 0; i < 24; i++) ticker.push(words[i % 4]);
+    const sel = this.state.ep;
+    const open = this.state.menu;
+    const red = this.props.red ?? '#D6001C';
+    const clean = (v) => (v || '').trim();
+    const url = (v) => { const t = clean(v); return t ? (/^https?:\/\//i.test(t) ? t : 'https://' + t) : ''; };
+    const email = clean(this.props.email);
+    const whatsapp = clean(this.props.whatsapp);
+    const waDigits = whatsapp.replace(/\D/g, '');
+    const igUrl = url(this.props.instagram);
+    const ttUrl = url(this.props.tiktok);
+    const ytUrl = url(this.props.youtube);
+    const fbUrl = url(this.props.facebook);
+    const hasWa = waDigits.length > 0;
+    const eps = [1, 2, 3, 4, 5, 6].map((n) => ({
+      n,
+      label: 'Capítulo ' + n,
+      pressed: n === sel,
+      bg: n === sel ? red : 'transparent',
+      fg: n === sel ? '#F2E9DC' : '#0B0B0B',
+      pick: () => this.setState({ ep: n })
+    }));
+    const detail = this.state.detail;
+    const precio = clean(this.props.precio);
+    const sinopsis = clean(this.props.sinopsis);
+    const faqData = [
+      ['¿Cuánto cuesta?', 'S/ 21 al mes. Si eliges 2 o 3 meses, cada mes te sale más barato. Los precios son referenciales mientras terminamos la plataforma.'],
+      ['¿Tengo que pagar todos los meses?', 'No. No hay contrato ni permanencia. Eliges 1, 2 o 3 meses y pagas solo ese tiempo. Si quieres seguir, renuevas; si no, lo dejas cuando quieras.'],
+      ['¿Cómo funciona la plataforma?', 'Creas tu cuenta, te suscribes y ves las series y programas de PLAY desde cualquier dispositivo. Cada estreno se suma sin costo extra.'],
+      ['¿Cómo puedo pagar?', 'Con Yape, Plin o tarjeta de crédito o débito. El pago es seguro y se hace dentro de la plataforma.'],
+      ['¿Cómo cancelo?', 'Desde tu cuenta, en cualquier momento y sin llamar a nadie. No hay penalidades.'],
+      ['¿Dónde puedo verlo?', 'En el celular, la tablet y la computadora. Solo inicias sesión con tu cuenta.'],
+      ['¿Cuándo se estrena Mamá Cool?', 'Muy pronto. Es nuestra primera serie: 6 capítulos de 3 minutos, hecha con IA.']
+    ];
+    const faqs = faqData.map(([q, a], i) => {
+      const o = this.state.faq === i;
+      return { q, a, open: o, sign: o ? '−' : '+', aStyle: o ? 'display:block' : 'display:none', pick: () => this.setState({ faq: o ? -1 : i }) };
+    });
+    const planData = [
+      { name: '1 mes', price: 'S/ 21', per: 'S/ 21 al mes', save: '', total: 'S/ 21,00 por 1 mes' },
+      { name: '2 meses', price: 'S/ 38', per: 'S/ 19 al mes', save: 'Ahorras S/ 4', total: 'S/ 38,00 por 2 meses' },
+      { name: '3 meses', price: 'S/ 54', per: 'S/ 18 al mes', save: 'Ahorras S/ 9', total: 'S/ 54,00 por 3 meses' }
+    ];
+    const plans = planData.map((d, i) => ({
+      name: d.name, price: d.price, per: d.per, save: d.save,
+      on: this.state.plan === i,
+      style: this.state.plan === i ? 'border-color:#F2E9DC;background:rgba(242,233,220,0.1)' : '',
+      pick: () => this.setState({ plan: i })
+    }));
+    const acc = this.state.acc;
+    const openAcc = (a) => this.setState({ acc: a, menu: false, soon: false });
+    const tabDefs = [['login', 'Entrar'], ['signup', 'Crear cuenta'], ['plan', 'Suscripción']];
+    const tabs = tabDefs.map(([k, label]) => ({
+      label,
+      style: k === acc ? 'color:#FFFFFF;border-bottom-color:#D6001C' : '',
+      pick: () => openAcc(k)
+    }));
+    return {
+      accStyle: acc ? 'opacity:1;visibility:visible' : 'opacity:0;visibility:hidden',
+      goLogin: () => openAcc('login'),
+      goPlan: () => openAcc('plan'),
+      goSignup: () => openAcc('signup'),
+      closeAcc: () => this.setState({ acc: '', soon: false }),
+      tabs,
+      faqs,
+      plans,
+      planTotal: planData[this.state.plan].total,
+      isLogin: acc === 'login',
+      isSignup: acc === 'signup',
+      isPlan: acc === 'plan',
+      soon: () => this.setState({ soon: true }),
+      hasSoon: this.state.soon,
+      setH: () => this.setState({ fmt: 'h' }),
+      setV: () => this.setState({ fmt: 'v' }),
+      isH: this.state.fmt === 'h',
+      isV: this.state.fmt === 'v',
+      fmtHStyle: this.state.fmt === 'h' ? 'border-color:#F2E9DC;background:rgba(242,233,220,0.12)' : '',
+      fmtVStyle: this.state.fmt === 'v' ? 'border-color:#F2E9DC;background:rgba(242,233,220,0.12)' : '',
+      posterStyle: this.state.fmt === 'h' ? 'aspect-ratio:16/9;width:100%' : 'aspect-ratio:9/16;width:58%',
+      posterTitle: this.state.fmt === 'h' ? '48px' : '38px',
+      detailStyle: detail ? 'opacity:1;visibility:visible' : 'opacity:0;visibility:hidden',
+      tiltMove: (e) => {
+        const el = e && e.currentTarget;
+        if (!el || !el.getBoundingClientRect) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        const inner = el.firstElementChild, img = el.querySelector('.tilt-img'), gl = el.querySelector('.tilt-glare');
+        if (inner) { inner.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg'); inner.style.setProperty('--rx', ((0.5 - y) * 12).toFixed(2) + 'deg'); }
+        if (img) { img.style.setProperty('--px', ((0.5 - x) * 14).toFixed(1) + 'px'); img.style.setProperty('--py', ((0.5 - y) * 14).toFixed(1) + 'px'); }
+        if (gl) { gl.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); gl.style.setProperty('--gy', (y * 100).toFixed(0) + '%'); }
+      },
+      tiltLeave: (e) => {
+        const el = e && e.currentTarget;
+        if (!el) return;
+        const inner = el.firstElementChild, img = el.querySelector('.tilt-img');
+        if (inner) { inner.style.setProperty('--ry', '0deg'); inner.style.setProperty('--rx', '0deg'); }
+        if (img) { img.style.setProperty('--px', '0px'); img.style.setProperty('--py', '0px'); }
+      },
+      openDetail: () => this.setState({ detail: true, buyMsg: false }),
+      closeDetail: () => this.setState({ detail: false }),
+      buy: () => this.setState({ buyMsg: true }),
+      hasBuyMsg: this.state.buyMsg,
+      hasPrice: precio.length > 0,
+      precio,
+      sinopsisText: sinopsis.length > 0 ? sinopsis : 'Sinopsis próximamente.',
+      brand: this.props.brand ?? 'PLAY',
+      red,
+      ticker,
+      eps,
+      epLabel: 'Capítulo ' + sel + ' · 3 min',
+      epShort: 'Capítulo ' + sel,
+      menuOpen: open,
+      menuLabel: open ? 'Cerrar menú' : 'Abrir menú',
+      b1: open ? 'translateY(9px) rotate(45deg)' : 'none',
+      b2: open ? '0' : '1',
+      b3: open ? 'translateY(-9px) rotate(-45deg)' : 'none',
+      overlayStyle: open ? 'opacity:1;visibility:visible;transform:none' : 'opacity:0;visibility:hidden;transform:translateY(-16px)',
+      toggle: () => this.setState({ menu: !this.state.menu }),
+      close: () => this.setState({ menu: false }),
+      hasEmail: email.length > 0,
+      email,
+      mailHref: 'mailto:' + email,
+      hasWa: true,
+      hasWaNum: hasWa,
+      whatsapp,
+      waHref: hasWa ? 'https://wa.me/' + waDigits : '#',
+      hasIg: true, igUrl: igUrl || "#",
+      hasTt: true, ttUrl: ttUrl || "#",
+      hasYt: true, ytUrl: ytUrl || "#",
+      hasFb: true, fbUrl: fbUrl || "#",
+      hasSocial: true
+    };
+  }
+}
+</script>
+</body>
+</html>
